@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       class="in-text"
+       version="1.0"
+       demote-non-dropping-particle="sort-only">
+  <info>
+    <title>IJECE IEEE Numeric - Collapsed Ranges</title>
+    <title-short>IJECE IEEE Numeric</title-short>
+    <id>http://www.zotero.org/styles/ijece-ieee-numeric-collapsed</id>
+    <link href="http://www.zotero.org/styles/ijece-ieee-numeric-collapsed" rel="self"/>
+    <link href="http://www.zotero.org/styles/ieee" rel="template"/>
+    <category citation-format="numeric"/>
+    <category field="engineering"/>
+    <summary>IEEE-style numeric citations for IJECE with consecutive citation numbers collapsed into ranges, e.g. [1]–[4].</summary>
+    <updated>2026-08-12T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">
+      This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License.
+    </rights>
+  </info>
+
+  <locale xml:lang="en">
+    <terms>
+      <term name="available at">available</term>
+      <term name="accessed">accessed</term>
+    </terms>
+  </locale>
+
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all"
+            sort-separator=", "
+            initialize-with=". "
+            delimiter=", "
+            and="text"
+            et-al-min="7"
+            et-al-use-first="1"/>
+      <et-al font-style="italic"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="publisher"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="title">
+    <choose>
+      <if type="book thesis report standard" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title" quotes="true"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="month" form="short" suffix=" "/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="doi: "/>
+      </if>
+      <else-if variable="URL">
+        <group delimiter=". ">
+          <text variable="URL"/>
+          <group delimiter=" ">
+            <text term="accessed" text-case="capitalize-first"/>
+            <date variable="accessed" prefix="(" suffix=")">
+              <date-part name="month" form="short" suffix=" "/>
+              <date-part name="day" suffix=", "/>
+              <date-part name="year"/>
+            </date>
+          </group>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <text macro="author" prefix=" " suffix=", "/>
+
+      <choose>
+        <if type="article-journal">
+          <group delimiter=", ">
+            <text macro="title"/>
+            <text variable="container-title" font-style="italic" form="short"/>
+            <text variable="volume" prefix="vol. "/>
+            <text variable="issue" prefix="no. "/>
+            <text variable="page" prefix="pp. "/>
+            <text macro="issued"/>
+          </group>
+          <text macro="access" prefix=", " suffix="."/>
+        </if>
+
+        <else-if type="paper-conference">
+          <group delimiter=", ">
+            <text macro="title"/>
+            <group delimiter=" ">
+              <text term="in"/>
+              <text variable="container-title" font-style="italic"/>
+            </group>
+            <text variable="publisher"/>
+            <text variable="page" prefix="pp. "/>
+            <text macro="issued"/>
+          </group>
+          <text macro="access" prefix=", " suffix="."/>
+        </else-if>
+
+        <else-if type="book">
+          <group delimiter=", " suffix=".">
+            <text macro="title"/>
+            <text variable="edition" suffix=" ed."/>
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+
+        <else-if type="chapter">
+          <group delimiter=", ">
+            <text macro="title"/>
+            <group delimiter=" ">
+              <text term="in"/>
+              <text variable="container-title" font-style="italic"/>
+            </group>
+            <names variable="editor">
+              <name initialize-with=". " delimiter=", " and="text"/>
+              <label form="short" prefix=", "/>
+            </names>
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+            <text variable="page" prefix="pp. "/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+          <text value="."/>
+        </else-if>
+
+        <else-if type="thesis">
+          <group delimiter=", " suffix=".">
+            <text macro="title"/>
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+
+        <else-if type="webpage post post-weblog" match="any">
+          <group delimiter=", ">
+            <text macro="title"/>
+            <text variable="container-title" font-style="italic"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+          <text macro="access" prefix=", " suffix="."/>
+        </else-if>
+
+        <else>
+          <group delimiter=", ">
+            <text macro="title"/>
+            <text variable="container-title" font-style="italic"/>
+            <text variable="publisher"/>
+            <text macro="issued"/>
+          </group>
+          <text macro="access" prefix=", " suffix="."/>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
